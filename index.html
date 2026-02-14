@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Password Verify</title>
+</head>
+<body>
+
+  <h2>Enter Password</h2>
+
+  <input type="password" id="password" placeholder="Enter password" />
+  <button onclick="verify()">Submit</button>
+
+  <p id="result"></p>
+
+  <script>
+    async function verify() {
+      const password = document.getElementById("password").value;
+
+      const response = await fetch("http://localhost:3000/verify", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ password })
+      });
+
+      const data = await response.json();
+
+      const result = document.getElementById("result");
+
+      if (data.success) {
+        result.innerHTML = `
+          ✅ Access Granted <br>
+          <a href="${data.link}" target="_blank">Open Drive</a>
+        `;
+      } else {
+        result.innerHTML = "❌ Wrong Password";
+      }
+    }
+  </script>
+
+</body>
+</html>
